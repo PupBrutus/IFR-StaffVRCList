@@ -12,7 +12,10 @@ even if their picture is still listed. Staff without a board.tsv row still appea
 
 board.txt format (UTF-8, LF, tab-separated):
   line 1:  IFRBOARD <tab> 1 <tab> <grid>          grid = cells per side of the atlas
-  then:    <display name> <tab> <title> <tab> <cell>   cell = atlas index (row-major from the top left), -1 = no picture
+  then:    <name> <tab> <title> <tab> <cell> <tab> <shown name>
+           name = exact VRChat display name (used to spot them in the instance)
+           cell = atlas index (row-major from the top left), -1 = no picture
+           shown name = the name with symbols the world's menu font lacks swapped for lookalikes (e.g. ∗ -> *)
 
 Picture failures (bad URL, not an image, too big) are reported and skipped; they never fail the build, so the staff
 and DJ lists are always published.
@@ -23,6 +26,7 @@ import io
 import os
 import shutil
 import sys
+import unicodedata
 import urllib.request
 
 from PIL import Image, ImageOps
@@ -37,6 +41,21 @@ USER_AGENT = "IFR-StaffVRCList-site-builder"
 def read_lines(path):
     with open(path, "r", encoding="utf-8-sig") as f:
         return [line.rstrip("\r\n") for line in f]
+
+
+# Symbols seen in staff names that the world's menu fonts don't have, and what to show instead
+LOOKALIKES = {
+    "∗": "*",   # asterisk operator
+    "≺": "<",   # precedes
+    "≻": ">",   # succeeds
+    "–": "-", "—": "-", "−": "-",
+    "‘": "'", "’": "'", "“": '"', "”": '"',
+}
+
+
+def shown_name(name):
+    text = unicodedata.normalize("NFKC", name)
+    return "".join(LOOKALIKES.get(c, c) for c in text)
 
 
 def clean(text):
@@ -135,7 +154,7 @@ def main():
                     next_cell += 1
                 except Exception as e:  # any bad picture is skipped, never fatal
                     print(f"{name!r}: picture {picture!r} skipped: {e}")
-        lines.append(f"{name}\t{title}\t{cell}")
+        lines.append(f"{name}\t{title}\t{cell}\t{shown_name(name)}")
 
     with open(os.path.join(out, "board.txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines) + "\n")
