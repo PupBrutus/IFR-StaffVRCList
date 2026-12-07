@@ -1,0 +1,42 @@
+# Staff board: one row per staff member, columns separated by a TAB (not spaces).
+#   name     exactly as in `staff` (their VRChat display name)
+#   title    shown under the name, e.g. Owner, Manager, Security. Leave empty for none.
+#   picture  a file in photos/ (e.g. kodikool.png) or a direct https:// link to an image. Leave empty for none.
+# Row order is board order for staff who aren't in the instance (those who are always go first).
+# Anyone in `staff` without a row still shows, with no title or picture. Removing someone from `staff`
+# removes them from the board even if their row is still here.
+SetsunaWolf		
+TheEsotericEric		
+doggobrutus		
+Kurtsa		
+Xanaecor		
+SeungliTheWolf		
+Icewolf127		
+kodikool		
+Tealwalf		
+Unicorn_Cas		
+RoscoShep		
+LeonTheRatto		
+wolfltd		
+Kaeden Lykaon		
+R O O D		
+Pan Pan ≺3		
+Rye Kangy		
+TheOneLazyFox		
+vaisefox		
+FluffyRogue		
+JakeWerePanther		
+JackTheFox		
+DRANCO20000		
+NeomDrac		
+∗RK9 Scorch∗		
+- Vorath -		
+L3g0		
+Kopa_Fox		
+Loki~~		
+Franxs		
+MamaDakota		
+Gergalergg		
+Juakll221		
+-BlueBe-		
+Bumbl3		
