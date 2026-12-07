@@ -8,7 +8,7 @@ Output folder (default _site/):
   index.html   a plain page so the site root isn't a 404
 
 Only names in `staff` reach the board: a row in board.tsv for someone who has been removed from `staff` is ignored,
-even if their picture is still listed. Staff without a board.tsv row still appear, with no title or picture.
+even if their picture is still listed. Staff without a board.tsv row still appear, with no title and the default picture.
 
 board.txt format (UTF-8, LF, tab-separated):
   line 1:  IFRBOARD <tab> 1 <tab> <grid>          grid = cells per side of the atlas
@@ -35,6 +35,7 @@ ATLAS_SIZE = 1024
 GRID = 8                      # 8 x 8 cells of 128 px = 64 pictures
 CELL = ATLAS_SIZE // GRID
 MAX_DOWNLOAD = 10 * 1024 * 1024
+DEFAULT_PICTURE = "Default_pfp.jpg"   # in photos/; used for anyone with no picture (or a broken one)
 USER_AGENT = "IFR-StaffVRCList-site-builder"
 
 
@@ -140,9 +141,21 @@ def main():
     atlas = Image.new("RGBA", (ATLAS_SIZE, ATLAS_SIZE), (0, 0, 0, 0))
     lines = [f"IFRBOARD\t1\t{GRID}"]
     next_cell = 0
+
+    # photos/Default_pfp.jpg (if present) takes cell 0 and is shown for anyone without a working picture of their own
+    default_cell = -1
+    default_path = os.path.join(repo, "photos", DEFAULT_PICTURE)
+    if os.path.exists(default_path):
+        try:
+            atlas.paste(make_cell(Image.open(default_path)), (0, 0))
+            default_cell = 0
+            next_cell = 1
+        except Exception as e:
+            print(f"default picture {DEFAULT_PICTURE!r} skipped: {e}")
+
     for name in board:
         title, picture = rows.get(name, ("", ""))
-        cell = -1
+        cell = default_cell
         if picture:
             if next_cell >= GRID * GRID:
                 print(f"{name!r}: atlas is full ({GRID * GRID} pictures), no picture")

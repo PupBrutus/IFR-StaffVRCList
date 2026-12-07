@@ -1,42 +1,42 @@
 # Staff board: one row per staff member, columns separated by a TAB (not spaces).
 #   name     exactly as in `staff` (their VRChat display name)
 #   title    shown under the name, e.g. Owner, Manager, Security. Leave empty for none.
-#   picture  a file in photos/ (e.g. kodikool.png) or a direct https:// link to an image. Leave empty for none.
+#   picture  a file in photos/ (e.g. kodikool.png) or a direct https:// link to an image. Leave empty to use photos/Default_pfp.jpg.
 # Row order is board order for staff who aren't in the instance (those who are always go first).
-# Anyone in `staff` without a row still shows, with no title or picture. Removing someone from `staff`
+# Anyone in `staff` without a row still shows, with no title and the default picture. Removing someone from `staff`
 # removes them from the board even if their row is still here.
-SetsunaWolf		
-TheEsotericEric		
-doggobrutus		
-Kurtsa		
-Xanaecor		
-SeungliTheWolf		
-Icewolf127		
-kodikool		
-Tealwalf		
-Unicorn_Cas		
-RoscoShep		
-LeonTheRatto		
-wolfltd		
-Kaeden Lykaon		
-R O O D		
-Pan Pan ≺3		
-Rye Kangy		
-TheOneLazyFox		
-vaisefox		
-FluffyRogue		
-JakeWerePanther		
-JackTheFox		
-DRANCO20000		
-NeomDrac		
-∗RK9 Scorch∗		
-- Vorath -		
-L3g0		
-Kopa_Fox		
-Loki~~		
-Franxs		
-MamaDakota		
-Gergalergg		
-Juakll221		
--BlueBe-		
-Bumbl3		
+SetsunaWolf	Director	
+TheEsotericEric	Director	
+doggobrutus	Director	
+Kurtsa	Director	
+Xanaecor	Director	
+SeungliTheWolf	Director	
+Icewolf127	Security Staff	
+kodikool	Security Staff	
+Tealwalf	Security Lead	
+Unicorn_Cas	Security Staff	
+RoscoShep	Security Staff	
+LeonTheRatto	Security Staff	
+wolfltd	Security Staff	
+Kaeden Lykaon	World Developer	
+R O O D	Security Lead	
+Pan Pan ≺3	Security Staff	
+Rye Kangy	Security Staff	
+TheOneLazyFox	Security Lead	
+vaisefox	Security Staff	
+JakeWerePanther	Security Staff	
+JackTheFox	Security Lead	
+DRANCO20000	Security Staff	
+NeomDrac	Security Staff	
+∗RK9 Scorch∗	Security Staff	
+- Vorath -	World Developer	
+L3g0	Security Staff	
+Kopa_Fox	Security Staff	
+Loki~~	Security Staff	
+Franxs	Security Staff	
+MamaDakota	Security Staff	
+Gergalergg	Security Staff	
+Juakll221	Security Staff	
+-BlueBe-	Security Staff	
+Bumbl3	World Developer	
+RoseStarwave	World Developer	
