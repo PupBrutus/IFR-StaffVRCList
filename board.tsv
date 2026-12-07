@@ -2,7 +2,8 @@
 #   name     exactly as in `staff` (their VRChat display name)
 #   title    shown under the name, e.g. Owner, Manager, Security. Leave empty for none.
 #   picture  a file in photos/ (e.g. kodikool.png) or a direct https:// link to an image. Leave empty to use photos/Default_pfp.jpg.
-# Row order is board order for staff who aren't in the instance (those who are always go first).
+# Row order here doesn't matter: the board sorts by title (ranked in title-order.txt), then by name, with staff
+# in the instance always on top.
 # Anyone in `staff` without a row still shows, with no title and the default picture. Removing someone from `staff`
 # removes them from the board even if their row is still here.
 SetsunaWolf	Director	

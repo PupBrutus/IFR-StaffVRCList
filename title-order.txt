@@ -1,0 +1,7 @@
+# Title ranking for the staff board, top first (case doesn't matter).
+# Titles not listed here sort after these, alphabetically; staff with no title go last.
+# Within a title, staff are sorted by name. Staff in the instance always show above everyone else.
+Director
+Security Lead
+Security Staff
+World Developer

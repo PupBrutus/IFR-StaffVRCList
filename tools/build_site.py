@@ -10,6 +10,10 @@ Output folder (default _site/):
 Only names in `staff` reach the board: a row in board.tsv for someone who has been removed from `staff` is ignored,
 even if their picture is still listed. Staff without a board.tsv row still appear, with no title and the default picture.
 
+Board order: by title as ranked in title-order.txt (unranked titles next, alphabetically; no title last), then by
+name (case-insensitive, leading symbols ignored). The world puts staff who are in the instance first and keeps this
+order within each group.
+
 board.txt format (UTF-8, LF, tab-separated):
   line 1:  IFRBOARD <tab> 1 <tab> <grid>          grid = cells per side of the atlas
   then:    <name> <tab> <title> <tab> <cell> <tab> <shown name>
@@ -57,6 +61,37 @@ LOOKALIKES = {
 def shown_name(name):
     text = unicodedata.normalize("NFKC", name)
     return "".join(LOOKALIKES.get(c, c) for c in text)
+
+
+def load_title_order(path):
+    """Title -> rank (0 = top), case-insensitive. One title per line; # comments and blank lines ignored."""
+    ranks = {}
+    if os.path.exists(path):
+        for line in read_lines(path):
+            title = clean(line)
+            if title and not title.startswith("#") and title.casefold() not in ranks:
+                ranks[title.casefold()] = len(ranks)
+    return ranks
+
+
+def name_sort_key(name):
+    # Case-insensitive, ignoring leading symbols, so "- Vorath -" sorts under V and "*RK9 Scorch*" under R
+    shown = shown_name(name).casefold()
+    i = 0
+    while i < len(shown) and not shown[i].isalnum():
+        i += 1
+    return shown[i:] or shown
+
+
+def board_sort_key(name, title, ranks):
+    t = title.casefold()
+    if t in ranks:
+        group = (0, ranks[t], "")
+    elif t:
+        group = (1, 0, t)          # titles not in title-order.txt: after the ranked ones, alphabetically
+    else:
+        group = (2, 0, "")         # no title: last
+    return group + (name_sort_key(name), name)
 
 
 def clean(text):
@@ -135,8 +170,14 @@ def main():
         if name not in staff_set:
             print(f"board.tsv: {name!r} is not in staff, left off the board")
 
-    # Board order: board.tsv order first (so it can rank people), then anyone in staff it doesn't list
-    board = [n for n in order if n in staff_set] + [n for n in staff if n not in rows]
+    # Board order (the world then lifts whoever is in the instance to the top, keeping this order within each group):
+    # by title as ranked in title-order.txt, then unranked titles alphabetically, then no title; then by name
+    ranks = load_title_order(os.path.join(repo, "title-order.txt"))
+    for name in order:
+        title = rows[name][0]
+        if name in staff_set and title and title.casefold() not in ranks:
+            print(f"board.tsv: title {title!r} ({name!r}) is not in title-order.txt, sorted after the ranked titles")
+    board = sorted(staff, key=lambda n: board_sort_key(n, rows.get(n, ("", ""))[0], ranks))
 
     atlas = Image.new("RGBA", (ATLAS_SIZE, ATLAS_SIZE), (0, 0, 0, 0))
     lines = [f"IFRBOARD\t1\t{GRID}"]
