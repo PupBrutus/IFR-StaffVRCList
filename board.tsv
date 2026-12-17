@@ -7,7 +7,7 @@
 # Anyone in `staff` without a row still shows, with no title and the default picture. Removing someone from `staff`
 # removes them from the board even if their row is still here.
 SetsunaWolf	Director	Setsu.jpg
-TheEsotericEric	Director	
+TheEsotericEric	Director	theesotericeric.jpg
 doggobrutus	Director	DoggoBrutus.png
 Kurtsa	Director	kurtsa.jpg
 Xanaecor	Director	Xan.jpg
